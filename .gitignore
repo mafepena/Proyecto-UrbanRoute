@@ -1,0 +1,13 @@
+# Carpetas que genera la compilación
+/build/
+/dist/
+
+#Datos privados de NetBeans de cada computador
+/nbproject/private/
+
+#Archivos compilados
+*.class
+
+#Archivos del sistema operativo
+.DS_Store
+Thumbsd.db

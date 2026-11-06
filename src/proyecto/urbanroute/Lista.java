@@ -137,8 +137,9 @@ public class Lista <T>{
      * Elimina un nodo de la lista.
      * 
      * @param p nodo que se quiere eliminar
+     * @return true si lo elimino y falso si no lo elimino
      */
-    public void eliminarNodo(Nodo<T> p){
+    public boolean eliminarNodo(Nodo<T> p){
         Nodo<T> pAux = primero();
         while (pAux.getSiguiente() != p && pAux.getSiguiente() != null){
             pAux = pAux.getSiguiente();
@@ -147,6 +148,9 @@ public class Lista <T>{
             pAux.setSiguiente(p.getSiguiente());
             p.setSiguiente(null);
             iN --;
+            return true; 
+        }else{
+            return false;
         }
         
     }

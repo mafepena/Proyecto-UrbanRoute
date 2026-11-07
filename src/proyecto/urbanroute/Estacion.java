@@ -16,8 +16,19 @@ public class Estacion {
     private int capacidad;
     private ListaAdyacencias conexiones;
     private int indice;
-
+/**
+ * Crea una Estacion.
+ * 
+ * @param id la identificacion de la estacion.
+ * @param nombre como se le va a llamar.
+ * @param zona la zona en la ciudad.
+ * @param linea la linea a la cual pertenece.
+ * @param capacidad la capacidad de personas que pueden estar ahi.
+ */
     public Estacion(String id, String nombre, String zona, String linea, int capacidad) {
+        /**
+         * Cada condicional evita que el programa de errores, evalua y revisa que sea valido la informacion dada.
+         */
         if (id == null || id.isEmpty() ){
             throw new IllegalArgumentException("El id no puede estar vacio");
         }
@@ -44,44 +55,72 @@ public class Estacion {
         this.id = id.trim();
         this.indice = -1;
     }
-
+/**
+ * @return la identificacion de la estacion
+ */
     public String getId() {
-        return id;
+        return this.id;
     }
-
+/**
+ * @return el nombre de la estacion
+ */
     public String getNombre() {
-        return nombre;
+        return this.nombre;
     }
-
+/**
+ * @return la zona de la ciudad de la estacion.
+ */
     public String getZona() {
-        return zona;
+        return this.zona;
     }
-
+/**
+ * @return la linea a la cual pertenece la estacion
+ */
     public String getLinea() {
-        return linea;
+        return this.linea;
     }
-
+/**
+ * @return la cantidad de personas que puede haber en la estacion.
+ */
     public int getCapacidad() {
-        return capacidad;
+        return this.capacidad;
     }
-
+/**
+ * @return los enlaces que va a tener la estacion
+ */
     public ListaAdyacencias getConexiones() {
-        return conexiones;
+        return this.conexiones;
     }
     
-    
+    /**
+ * @return la cantidad de conexiones que va a tener la estacion
+ */
     public int getCantEnlaces(){
-        return conexiones.tamano();
+        return this.conexiones.tamano();
     }
-
+    
+/**
+ * @return posición temporal usada por los algoritmos.
+ */
     public int getIndice() {
-        return indice;
+        return this.indice;
     }
-
+    
+/**
+ * @param indice ,nueva posición temporal usada por los algoritmos .
+ */
     public void setIndice(int indice) {
         this.indice = indice;
     }
     
+    /**
+     * Para modificar los datos de una estacion.
+     * 
+     * @param nombre el nuevo nombre de la estacion.
+     * @param linea la nueva linea a la que pertenece.
+     * @param zona la zona en la que esta ubicada.
+     * @param capacidad la cantidad de personas que puede haber en ella.
+     */
     public void modificarDatos(String nombre, String linea, String zona, int capacidad){
         if(capacidad < 0){
             throw new IllegalArgumentException("La capacidad no puede ser negativa");

@@ -84,8 +84,9 @@ public class Lista <T>{
      * 
      * @param informacion dato del nodo a guardar
      * @param p nodo despues del cual se va a insertar (debe estar en la lista)
+     * @return el nodo nuevo que se inserto en la lista
      */
-    public void postInsertar(T informacion, Nodo<T> p){
+    public Nodo<T> postInsertar(T informacion, Nodo<T> p){
         Nodo<T> pNuevo = new Nodo(informacion);
         if (!esVacio()){
             if (p != null){
@@ -98,6 +99,7 @@ public class Lista <T>{
             pNuevo.setSiguiente(null);
             iN ++;
         }
+        return pNuevo;
     }
     
     /**
@@ -107,8 +109,9 @@ public class Lista <T>{
      * 
      * @param informacion dato del nodo a guardar
      * @param p nodo antes del cual se va a insertar (debe estar en la lista)
+     * @return el nodo nuevo que se inserto en la lista
      */
-    public void preInsertar(T informacion, Nodo<T> p){
+    public Nodo<T> preInsertar(T informacion, Nodo<T> p){
         Nodo<T> pNuevo = new Nodo(informacion);
         if (!esVacio()){
             if (p != null){
@@ -130,7 +133,9 @@ public class Lista <T>{
         }else {
             pFirst = pNuevo;
             iN++;
+            
         }
+        return pNuevo;
     }
     
     /**

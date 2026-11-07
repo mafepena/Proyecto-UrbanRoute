@@ -32,18 +32,29 @@ public class ListaAdyacencias {
      * se pre-agrega/inserta un nuevo enlace a la lista de enlaces
      * 
      * @param enlaceNuevo Enlace a insertar en la lista de enlaces.
+     * @throws IllegalArgumentException si el enlace es nulo
      */
     public void preAgregarEnlace(Enlace enlaceNuevo){
-        this.enlaces.preInsertar(enlaceNuevo, null);
+        if (enlaceNuevo != null){
+            this.enlaces.preInsertar(enlaceNuevo, null);
+        }else{
+            throw new IllegalArgumentException("No se puede agregar un enlace nulo.");
+        }
     }
     
     /**
      * se post-agrega/inserta un nuevo enlace a la lista de enlaces
      * 
      * @param enlaceNuevo Enlace a insertar en la lista de enlaces.
+     * @throws IllegalArgumentException si el enlace es nulo
      */
     public void postAgregarEnlace(Enlace enlaceNuevo){
-        this.enlaces.postInsertar(enlaceNuevo, null);
+        if (enlaceNuevo != null){
+          this.enlaces.postInsertar(enlaceNuevo, null);  
+        }else{
+          throw new IllegalArgumentException("No se puede agregar un enlace nulo.");
+        }
+        
     }
 
     /**

@@ -51,6 +51,53 @@ public class RedTransporte {
         tabla.eliminar(id);
         return true;
     }
+/**
+     * Crea una conexión entre dos estaciones existentes (en ambos sentidos).
+     *
+     * @param idA    id de la primera estación
+     * @param idB    id de la segunda estación
+     * @param tiempo tiempo de viaje en minutos (tiene que ser mayor a cero)
+     * @return {@code true} si se creó, {@code false} si falta una estación,
+     *         son la misma estación o la conexión ya existía.
+     */
+    public boolean agregarConexion(String idA, String idB, double tiempo) {
+        Estacion a = tabla.buscar(idA);
+        Estacion b = tabla.buscar(idB);
+        if (a == null || b == null || a == b) {
+            return false;
+        }
+        if (a.getConexiones().buscar(idB) != null) {
+            return false;
+        }
+        a.getConexiones().agregar(new Enlace(b, tiempo));
+        b.getConexiones().agregar(new Enlace(a, tiempo));
+        cantidadConexiones++;
+        return true;
+    }
+
+    /**
+     * Elimina la conexión entre dos estaciones.
+     * 
+     *
+     * @param idA id de la primera estación
+     * @param idB id de la segunda estación
+     * @return {@code true} si se eliminó, {@code false} si no existía
+     */
+    public boolean eliminarConexion(String idA, String idB) {
+        Estacion a = tabla.buscar(idA);
+        Estacion b = tabla.buscar(idB);
+        if (a == null || b == null) {
+            return false;
+        }
+        boolean quitoA = a.getConexiones().eliminar(idB);
+        boolean quitoB = b.getConexiones().eliminar(idA);
+        if (quitoA && quitoB) {
+            cantidadConexiones--;
+            return true;
+        }
+        return false;
+    }
+
     /**
      * Obtiene una estación dada su id
      *

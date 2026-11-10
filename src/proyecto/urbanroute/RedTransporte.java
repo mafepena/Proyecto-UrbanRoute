@@ -39,7 +39,7 @@ public class RedTransporte {
      * @return {@code true} si se eliminó, {@code false} si no se encontro
      */
     public boolean eliminarEstacion(String id) {
-        Estacion estacion = tabla.buscar(id);
+        Estacion estacion = tabla.buscarEstacion(id);
         if (estacion == null) {
             return false;
         }
@@ -61,8 +61,8 @@ public class RedTransporte {
      *         son la misma estación o la conexión ya existía.
      */
     public boolean agregarConexion(String idA, String idB, double tiempo) {
-        Estacion a = tabla.buscar(idA);
-        Estacion b = tabla.buscar(idB);
+        Estacion a = tabla.buscarEstacion(idA);
+        Estacion b = tabla.buscarEstacion(idB);
         if (a == null || b == null || a == b) {
             return false;
         }
@@ -84,8 +84,8 @@ public class RedTransporte {
      * @return {@code true} si se eliminó, {@code false} si no existía
      */
     public boolean eliminarConexion(String idA, String idB) {
-        Estacion a = tabla.buscar(idA);
-        Estacion b = tabla.buscar(idB);
+        Estacion a = tabla.buscarEstacion(idA);
+        Estacion b = tabla.buscarEstacion(idB);
         if (a == null || b == null) {
             return false;
         }
@@ -105,7 +105,7 @@ public class RedTransporte {
      * @return la estación, o {@code null} si no existe
      */
     public Estacion obtenerEstacion(String id) {
-        return tabla.buscar(id);
+        return tabla.buscarEstacion(id);
     }
 
     /**
@@ -115,7 +115,7 @@ public class RedTransporte {
      * @return arreglo de enlaces, o {@code null} si la estación no existe
      */
     public Enlace[] obtenerVecinos(String id) {
-        Estacion e = tabla.buscar(id);
+        Estacion e = tabla.buscarEstacion(id);
         return e == null ? null : e.getConexiones().aArreglo();
     }
 
@@ -126,7 +126,7 @@ public class RedTransporte {
      * @return arreglo de estaciones ordenado por id
      */
     public Estacion[] obtenerEstaciones() {
-        Estacion[] todas = tabla.obtenerTodas();
+        Estacion[] todas = tabla.obtenerEstac();
         for (int i = 1; i < todas.length; i++) {
             Estacion clave = todas[i];
             int j = i - 1;

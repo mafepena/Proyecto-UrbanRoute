@@ -159,4 +159,13 @@ public class Lista <T>{
         }
         
     }
+    /**
+     * Lee el dato de un nodo.
+     *
+     * @param nodo nodo a leer
+     * @return dato guardado en el nodo
+     */
+    public T leer(Nodo<T> nodo) {
+        return nodo.getInfo();
+    }
 }

@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
 public class GestorArchivo {
     private String reporte = "";
     private int lineasRechazadas = 0;
-S
+
     /**
      * Carga una red desde un archivo CSV.
      *
@@ -82,7 +82,7 @@ S
                 out.newLine();
             }
             for (int i = 0; i < estaciones.length; i++) {
-                Enlace[] enlaces = estaciones[i].getConexiones().aArreglo();
+                Enlace[] enlaces = estaciones[i].getConexiones().arregloEnlaces();
                 for (int k = 0; k < enlaces.length; k++) {
                     String idA = estaciones[i].getId();
                     String idB = enlaces[k].getDestino().getId();
@@ -144,28 +144,28 @@ S
      * @param nro   número de línea (para el reporte)
      */
     private void procesarEstacion(RedTransporte red, String linea, int nro) {
-        String[] c = linea.split(";", -1);
-        if (c.length != 6) {
-            rechazar(nro, "una estación necesita 6 campos y tiene " + c.length);
+        String[] campos = linea.split(";", -1);
+        if (campos.length != 6) {
+            rechazar(nro, "una estación necesita 6 campos y tiene " + campos.length);
             return;
         }
-        if (c[1].trim().isEmpty() || c[2].trim().isEmpty()) {
+        if (campos[1].trim().isEmpty() || campos[2].trim().isEmpty()) {
             rechazar(nro, "el id y el nombre no pueden estar vacíos");
             return;
         }
         int capacidad;
         try {
-            capacidad = Integer.parseInt(c[5].trim());
+            capacidad = Integer.parseInt(campos[5].trim());
         } catch (NumberFormatException ex) {
-            rechazar(nro, "la capacidad '" + c[5] + "' no es un número entero");
+            rechazar(nro, "la capacidad '" + campos[5] + "' no es un número entero");
             return;
         }
         if (capacidad < 0) {
             rechazar(nro, "la capacidad no puede ser negativa");
             return;
         }
-        if (!red.agregarEstacion(new Estacion(c[1], c[2], c[3], c[4], capacidad))) {
-            rechazar(nro, "el id '" + c[1].trim() + "' está repetido");
+        if (!red.agregarEstacion(new Estacion(campos[1], campos[2], campos[3], campos[4], capacidad))) {
+            rechazar(nro, "el id '" + campos[1].trim() + "' está repetido");
         }
     }
 
@@ -177,24 +177,24 @@ S
      * @param nro   número de línea (para el reporte)
      */
     private void procesarConexion(RedTransporte red, String linea, int nro) {
-        String[] c = linea.split(";", -1);
-        if (c.length != 4) {
-            rechazar(nro, "una conexión necesita 4 campos y tiene " + c.length);
+        String[] campos = linea.split(";", -1);
+        if (campos.length != 4) {
+            rechazar(nro, "una conexión necesita 4 campos y tiene " + campos.length);
             return;
         }
         double tiempo;
         try {
-            tiempo = Double.parseDouble(c[3].trim().replace(',', '.'));
+            tiempo = Double.parseDouble(campos[3].trim().replace(',', '.'));
         } catch (NumberFormatException ex) {
-            rechazar(nro, "el tiempo '" + c[3] + "' no es un número");
+            rechazar(nro, "el tiempo '" + campos[3] + "' no es un número");
             return;
         }
         if (tiempo <= 0) {
             rechazar(nro, "el tiempo debe ser mayor que cero");
             return;
         }
-        String a = c[1].trim();
-        String b = c[2].trim();
+        String a = campos[1].trim();
+        String b = campos[2].trim();
         if (red.obtenerEstacion(a) == null || red.obtenerEstacion(b) == null) {
             rechazar(nro, "la conexión usa una estación que no existe (" + a + ", " + b + ")");
             return;

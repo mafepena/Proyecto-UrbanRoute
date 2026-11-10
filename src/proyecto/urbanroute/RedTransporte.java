@@ -43,9 +43,9 @@ public class RedTransporte {
         if (estacion == null) {
             return false;
         }
-        Enlace[] enlaces = estacion.getConexiones().aArreglo();
+        Enlace[] enlaces = estacion.getConexiones().arregloEnlaces();
         for (int i = 0; i < enlaces.length; i++) {
-            enlaces[i].getDestino().getConexiones().eliminar(id);
+            enlaces[i].getDestino().getConexiones().eliminarEnlace(id);
             cantidadConexiones--;
         }
         tabla.eliminar(id);
@@ -69,8 +69,8 @@ public class RedTransporte {
         if (a.getConexiones().buscar(idB) != null) {
             return false;
         }
-        a.getConexiones().agregar(new Enlace(b, tiempo));
-        b.getConexiones().agregar(new Enlace(a, tiempo));
+        a.getConexiones().postAgregarEnlace(new Enlace(b, tiempo));
+        b.getConexiones().postAgregarEnlace(new Enlace(a, tiempo));
         cantidadConexiones++;
         return true;
     }
@@ -116,7 +116,7 @@ public class RedTransporte {
      */
     public Enlace[] obtenerVecinos(String id) {
         Estacion e = tabla.buscarEstacion(id);
-        return e == null ? null : e.getConexiones().aArreglo();
+        return e == null ? null : e.getConexiones().arregloEnlaces();
     }
 
     /**

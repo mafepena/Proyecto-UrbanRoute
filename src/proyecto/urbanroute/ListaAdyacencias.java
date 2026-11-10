@@ -72,4 +72,50 @@ public class ListaAdyacencias {
             return false;
         }
     }
+    /**
+     * Copia los enlaces a un arreglo para recorrerlos con un {@code for}.
+     * 
+     * @return arreglo con los enlaces, en el orden en que se agregaron.
+     */
+    public Enlace[] arregloEnlaces() {
+        Enlace[] resultado = new Enlace[enlaces.tamano()];
+        int contador = 0;
+
+        Nodo<Enlace> pAux = enlaces.primero();
+        while (pAux != null) {
+            Enlace enlace = enlaces.leer(pAux);
+            resultado[contador] = enlace;
+            contador++;
+            pAux = enlaces.proximo(pAux);
+        }
+
+            return resultado;
+            
+    }
+ /**
+     * Busca el nodo cuyo enlace lleva a una estación dada.
+     *
+     * @param idDestino id de la estación destino
+     * @return el nodo encontrado, o {@code null} si no existe
+     */
+    private Nodo<Enlace> buscarNodo(String idDestino) {
+        for (Nodo<Enlace> n = enlaces.primero(); n != null; n = enlaces.proximo(n)) {
+            if (enlaces.leer(n).getDestino().getId().equals(idDestino)) {
+                return n;
+            }
+        }
+        return null;
+    }
+
+    
+    /**
+     * Busca el enlace que lleva a una estación dada.
+     *
+     * @param idDestino id de la estación destino
+     * @return el enlace, o {@code null} si no existe
+     */
+    public Enlace buscar(String idDestino) {
+        Nodo<Enlace> n = buscarNodo(idDestino);
+        return n == null ? null : enlaces.leer(n);
+    }
 }

@@ -89,8 +89,8 @@ public class RedTransporte {
         if (a == null || b == null) {
             return false;
         }
-        boolean quitoA = a.getConexiones().eliminar(idB);
-        boolean quitoB = b.getConexiones().eliminar(idA);
+        boolean quitoA = a.getConexiones().eliminarEnlace(idB);
+        boolean quitoB = b.getConexiones().eliminarEnlace(idA);
         if (quitoA && quitoB) {
             cantidadConexiones--;
             return true;

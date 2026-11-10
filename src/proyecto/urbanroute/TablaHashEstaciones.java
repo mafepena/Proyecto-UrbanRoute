@@ -27,16 +27,112 @@ public class TablaHashEstaciones {
 
     /** Crea una tabla vacía con la capacidad inicial. */
     public TablaHashEstaciones() {
-        cubetas = crearArreglo(CAPACIDAD_INICIAL);
-        cantEstaciones = 0;
+        this.cubetas = new Lista[CAPACIDAD_INICIAL];
+        this.cantEstaciones = 0;
     }
 
     /**
-     * Crea un arreglo de cubetas vacías.
-     * @param tamano cantidad de cubetas
-     * @return arreglo nuevo con todas las posiciones en {@code null}
+     * Calcula la posición de una clave en el arreglo, con un polinomio de base 31.
+     * @param clave     identificador de la estación
+     * @param capacidad tamaño del arreglo de cubetas
+     * @return posición entre 0 y capacidad - 1
      */
-    private Lista<Estacion>[] crearArreglo(int tamano) {
-        return (Lista<Estacion>[]) new Lista[tamano];
-    }  
+    private int funcionHash(String clave, int capacidad) {
+        long h = 0;
+        for (int i = 0; i < clave.length(); i++) {
+            h = (h * 31 + clave.charAt(i)) % capacidad;
+        }
+        return (int) h;
+    } 
+    
+    /**
+     * Busca el nodo de una estación dentro de su cubeta.
+     * @param id identificador buscado
+     * @return nodo encontrado o {@code null}
+     */
+    private Nodo<Estacion> buscarNodo(String id) {
+        int indice = funcionHash(id, cubetas.length);
+        Lista<Estacion> cubeta = cubetas[indice];
+        if (cubeta == null) {
+            return null;
+        }
+        
+        Nodo<Estacion> pAux = cubeta.primero();
+        while (pAux != null){
+            Estacion estacion = cubeta.leer(pAux);
+            if (estacion.getId().equals(id)){
+                return pAux;
+            }
+            pAux = cubeta.proximo(pAux);
+        }
+        return null;
+    }
+
+    /**
+     * Inserta una estación. Si ya existe una con el mismo id no la reemplaza.
+     *
+     * @param estacion estación a guardar
+     * @return {@code true} si se insertó; {@code false} si el id ya existía
+     */
+    public boolean insertar(Estacion estacion) {
+        if (buscarNodo(estacion.getId()) != null) {
+            return false;
+        }
+        //Verifica si es necesario agrandar la tabla(redimensionar)
+        if ((double) (cantEstaciones + 1) / cubetas.length > FACTOR_CARGA_MAXIMO) {
+            redimensionar();
+        }
+        aggEstacion(cubetas, estacion);
+        cantEstaciones++;
+        return true;
+    }
+    
+    /**
+     * Pone una estación en su cubeta dentro de un arreglo dado.
+     *
+     * @param cubDestino arreglo de cubetas
+     * @param estacion estación a colocar
+     */
+    private void aggEstacion(Lista<Estacion>[] cubDestino, Estacion estacion) {
+        int posi = funcionHash(estacion.getId(), cubDestino.length);
+        if (cubDestino[posi] == null) {
+            cubDestino[posi] = new Lista<>();
+        }
+        cubDestino[posi].preInsertar(estacion, cubDestino[posi].primero());
+    }
+    
+    /**
+     * Guarda todas las estaciones en un arreglo sin orden.
+     *
+     * @return arreglo con las estaciones guardadas
+     */
+    public Estacion[] obtenerEstac() {
+        Estacion[] resultado = new Estacion[cantEstaciones];
+        int contador = 0;
+        for (int c = 0; c < cubetas.length; c++) {
+            Lista<Estacion> cubeta = cubetas[c];
+            if (cubeta == null) {
+                continue;
+            }
+            
+            Nodo<Estacion> pAux = cubeta.primero();
+            while (pAux != null){
+                Estacion estacion = cubeta.leer(pAux);
+                resultado[contador] = estacion;
+                contador ++;
+                pAux = cubeta.proximo(pAux);
+            }            
+        }
+        return resultado;
+    }
+    
+    /** Duplica el arreglo de cubetas y vuelve a colocar todas las estaciones. */
+    private void redimensionar() {
+        Estacion[] todas = obtenerEstac();
+        this.cubetas = new Lista[cubetas.length * 2];
+        for (int i = 0; i < todas.length; i++) {
+            aggEstacion(cubetas, todas[i]);
+        }
+    }
+    
 }

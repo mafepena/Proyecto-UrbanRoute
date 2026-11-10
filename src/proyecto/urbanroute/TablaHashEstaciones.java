@@ -135,4 +135,50 @@ public class TablaHashEstaciones {
         }
     }
     
+    /**
+     * Busca una estación por su id.
+     * @param id identificador buscado
+     * @return la estación o {@code null} si no existe
+     */
+    public Estacion buscarEstacion(String id) {
+        if (id == null) {
+            return null;
+        }
+        Nodo<Estacion> nodo = buscarNodo(id);
+        if(nodo == null){
+            return null;
+        }
+        else{
+            return nodo.getInfo();
+        }
+    }
+
+    /**
+     * Elimina una estación por su id.
+     *
+     * @param id identificador de la estación
+     * @return {@code true} si se eliminó, {@code false} si no existía
+     */
+    public boolean eliminar(String id) {
+        if (id == null) {
+            return false;
+        }
+        Nodo<Estacion> nodo = buscarNodo(id);
+        if (nodo == null) {
+            return false;
+        }
+        int indice = funcionHash(id, cubetas.length);
+        cubetas[indice].eliminarNodo(nodo);
+        cantEstaciones--;
+        return true;
+    }
+    
+    /**
+     * Cantidad de estaciones guardadas.
+     *
+     * @return número de estaciones
+     */
+    public int tamano() {
+        return this.cantEstaciones;
+    }
 }

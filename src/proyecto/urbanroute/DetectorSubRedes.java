@@ -65,4 +65,51 @@ public class DetectorSubRedes {
         }
         return resultado;
     }
+    
+    /**
+     * Recorre en profundidad (DFS) la red empezando por una estación.
+     * Solo pasa por las estaciones de la misma subred que la de origen.
+     * @param red      red de transporte
+     * @param idOrigen id de la estación donde empieza el recorrido
+     * @return estaciones en el orden en que fueron visitadas o {@code null}
+     * si la estación de origen no existe
+     */
+    public Estacion[] recorrerProfundidad(RedTransporte red, String idOrigen) {
+        Estacion origen = red.obtenerEstacion(idOrigen);
+        if (origen == null) {
+            return null;
+        }
+        Estacion[] estaciones = red.obtenerEstaciones();
+        int cantEst = estaciones.length;
+        for (int i = 0; i < cantEst; i++) {
+            estaciones[i].setIndice(i);
+        }
+        boolean[] estVisitada = new boolean[cantEst];
+        Pila pila = new Pila();
+        Estacion[] estOrden = new Estacion[cantEst];
+        int cantidad = 0;
+
+        pila.apilar(origen);
+        while (!pila.estaVacia()) {
+            Estacion actual = pila.desapilar();
+            if (estVisitada[actual.getIndice()]) {
+                continue;
+            }
+            estVisitada[actual.getIndice()] = true;
+            estOrden[cantidad++] = actual;
+            Enlace[] conexEst = actual.getConexiones().arregloEnlaces();
+            // Se apilan al reves para que la primera estacion conectada sea la primera en visitarse.
+            for (int j = conexEst.length - 1; j >= 0; j--) {
+                Estacion estacion = conexEst[j].getDestino();
+                if (!estVisitada[estacion.getIndice()]) {
+                    pila.apilar(estacion);
+                }
+            }
+        }
+        Estacion[] resultado = new Estacion[cantidad];
+        for (int i = 0; i < cantidad; i++) {
+            resultado[i] = estOrden[i];
+        }
+        return resultado;
+    }
 }

@@ -5,6 +5,11 @@
 package proyecto.urbanroute;
 
 /**
+  * Representa una estación de la red de transporte (un nodo del grafo).
+ * Una estación tiene como datos (identificador, nombre, línea, zona y capacidad)
+ * y la lista de conexiones que salen de ella ({@link ListaAdyacencias}).
+ * Tiene un campo auxiliar {@code indice} que los algoritmos de recorrido usan
+ * para guardar resultados en arreglos.
  *
  * @author Grupo 1-J
  */
@@ -15,6 +20,10 @@ public class Estacion {
     private String linea;
     private int capacidad;
     private ListaAdyacencias conexiones;
+    
+    /** Poscicion temporal de la estacion utilizada 
+     * por los algoritmos (BFS, DFS, Dijkstra)
+     */
     private int indice;
 /**
  * Crea una Estacion.
@@ -56,6 +65,8 @@ public class Estacion {
         this.indice = -1;
     }
 /**
+ * Obtiene la identificacion de la estacion
+ * 
  * @return la identificacion de la estacion
  */
     public String getId() {

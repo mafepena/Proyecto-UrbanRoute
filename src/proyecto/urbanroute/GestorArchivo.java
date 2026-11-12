@@ -8,19 +8,27 @@ package proyecto.urbanroute;
  */
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 /**
+ ** Lee y escribe la red de transporte en un archivo CSV (separador {@code ;}).
+ * Formato del archivo (una sola tabla con dos tipos de línea):
+ * E;id;nombre;linea;zona;capacidad      (una estación)
+ * C;idEstacionA;idEstacionB;tiempoMin   (una conexión)
+ * Al cargar se validan los datos: las líneas con errores no se cargan, pero no
+ * detienen la lectura; se guardan en un reporte que la interfaz puede mostrar.
  *
+ * 
  * @author Grupo 1-J
  */
 public class GestorArchivo {
-    private String reporte = "";
-    private int lineasRechazadas = 0;
+    private String archRechazadas = "";
+    private int cantRechazadas = 0;
 
     /**
      * Carga una red desde un archivo CSV.
@@ -29,80 +37,77 @@ public class GestorArchivo {
      * @return la red construida con las líneas válidas
      * @throws IOException si el archivo no existe o no se puede leer
      */
-    public RedTransporte cargar(String ruta) throws IOException {
-        reporte = "";
-        lineasRechazadas = 0;
+    public RedTransporte cargarArchivo(String ruta) throws IOException {
+        archRechazadas = "";
+        cantRechazadas = 0;
         String[] lineas = leerLineas(ruta);
         RedTransporte red = new RedTransporte();
 
-        /** Primera pasada: estaciones. Así una conexión puede aparecer antes que sus estaciones.*/
+        // Crea las estaciones.
         for (int i = 0; i < lineas.length; i++) {
             String linea = lineas[i].trim();
-            if (linea.isEmpty() || linea.startsWith("#") || !linea.startsWith("E;")) {
-                continue;
+            if (!linea.isEmpty() && !linea.startsWith("#")) {
+                if (linea.contains("ID_Estacion")) {
+                    procesarEstacion(red, linea, i + 1);
+                } 
             }
-            procesarEstacion(red, linea, i + 1);
         }
-        /** Segunda pasada: conexiones y líneas desconocidas.*/
+        // Crea las conexiones
         for (int i = 0; i < lineas.length; i++) {
             String linea = lineas[i].trim();
-            if (linea.isEmpty() || linea.startsWith("#") || linea.startsWith("E;")) {
-                continue;
-            }
-            if (linea.startsWith("C;")) {
-                procesarConexion(red, linea, i + 1);
-            } else {
-                rechazar(i + 1, "tipo de línea desconocido (debe empezar con E; o C;)");
+            if (!linea.isEmpty() && !linea.startsWith("#")) {
+               if (linea.contains("Estacion_Origen")) {
+                    procesarConexion(red, linea, i + 1);
+               } 
             }
         }
         return red;
     }
 
     /**
-     * Guarda la red en un archivo CSV con el mismo formato que {@link #cargar(String)}.
+     * Guarda la red en un archivo CSV con el mismo formato que {@link #cargarArchivo(String)}.
      *
      * @param red  red a guardar
      * @param ruta ruta del archivo de destino
      * @throws IOException si no se puede escribir el archivo
      */
-    public void guardar(RedTransporte red, String ruta) throws IOException {
-        try (BufferedWriter out = new BufferedWriter(new OutputStreamWriter(
-                new FileOutputStream(ruta), StandardCharsets.UTF_8))) {
-            out.write("# Red de transporte UrbanRoute");
-            out.newLine();
-            out.write("# E;id;nombre;linea;zona;capacidad");
-            out.newLine();
-            out.write("# C;idA;idB;tiempoMin");
-            out.newLine();
-            Estacion[] estaciones = red.obtenerEstaciones();
-            for (int i = 0; i < estaciones.length; i++) {
-                Estacion e = estaciones[i];
-                out.write("E;" + e.getId() + ";" + e.getNombre() + ";" + e.getLinea()
-                        + ";" + e.getZona() + ";" + e.getCapacidad());
-                out.newLine();
-            }
-            for (int i = 0; i < estaciones.length; i++) {
-                Enlace[] enlaces = estaciones[i].getConexiones().arregloEnlaces();
-                for (int k = 0; k < enlaces.length; k++) {
-                    String idA = estaciones[i].getId();
-                    String idB = enlaces[k].getDestino().getId();
-                    if (idA.compareTo(idB) < 0) { // cada conexión se escribe una sola vez
-                        out.write("C;" + idA + ";" + idB + ";" + enlaces[k].getTiempo());
-                        out.newLine();
-                    }
+    public void guardarRed(RedTransporte red, String ruta) throws IOException {
+        PrintWriter archivo = new PrintWriter(new FileWriter(ruta, StandardCharsets.UTF_8));
+        Estacion[] estaciones = red.obtenerEstaciones();
+
+        // Bloque 1: las estaciones
+        archivo.println("ID_Estacion,Nombre,Linea,Zona,Capacidad_Pasajeros_Hora");
+        for (int i = 0; i < estaciones.length; i++) {
+            Estacion e = estaciones[i];
+            archivo.println(e.getId() + "," + e.getNombre() + "," + e.getLinea() + ","
+                    + e.getZona() + "," + e.getCapacidad());
+        }
+
+        archivo.println();   // línea en blanco para separar los dos bloques
+
+        // Bloque 2: las conexiones
+        archivo.println("Estacion_Origen,Estacion_Destino,Tiempo_Minutos");
+        for (int i = 0; i < estaciones.length; i++) {
+            Enlace[] enlaces = estaciones[i].getConexiones().arregloEnlaces();
+            for (int k = 0; k < enlaces.length; k++) {
+                String idA = estaciones[i].getId();
+                String idB = enlaces[k].getDestino().getId();
+                if (idA.compareTo(idB) < 0) {
+                    archivo.println(idA + "," + idB + "," + enlaces[k].getTiempo());
                 }
             }
         }
+        archivo.close();
     }
-
+    
     /** @return texto con los errores de la última carga (vacío si no hubo) */
     public String getReporte() {
-        return reporte;
+        return archRechazadas;
     }
 
     /** @return cantidad de líneas rechazadas en la última carga */
     public int getLineasRechazadas() {
-        return lineasRechazadas;
+        return cantRechazadas;
     }
 
     /**
@@ -113,59 +118,57 @@ public class GestorArchivo {
      * @throws IOException si falla la lectura
      */
     private String[] leerLineas(String ruta) throws IOException {
-        String[] lineas = new String[64];
-        int n = 0;
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(
-                new FileInputStream(ruta), StandardCharsets.UTF_8))) {
-            String linea;
-            while ((linea = in.readLine()) != null) {
-                if (n == lineas.length) {
-                    String[] mayor = new String[n * 2];
-                    for (int i = 0; i < n; i++) {
-                        mayor[i] = lineas[i];
-                    }
-                    lineas = mayor;
-                }
-                lineas[n++] = linea;
-            }
-        }
-        String[] exacto = new String[n];
-        for (int i = 0; i < n; i++) {
-            exacto[i] = lineas[i];
-        }
-        return exacto;
+    // cuenta la cantidad de líneas que tiene el archivo
+    int total = 0;
+    BufferedReader archivo = new BufferedReader(new FileReader(ruta, StandardCharsets.UTF_8));
+    String linea = archivo.readLine();
+    while (linea != null) {
+        total++;
+        linea = archivo.readLine();
     }
+    archivo.close();
+
+    //crear el arreglo del tamaño justo de la cantidad de lineas que tiene el archivo.
+    String[] lineas = new String[total];
+    archivo = new BufferedReader(new FileReader(ruta, StandardCharsets.UTF_8));
+    for (int i = 0; i < total; i++) {
+        lineas[i] = archivo.readLine();
+    }
+    archivo.close();
+
+    return lineas;
+}
 
     /**
      * Valida y agrega una estación.
      *
      * @param red   red donde se agrega
      * @param linea línea del CSV
-     * @param nro   número de línea (para el reporte)
+     * @param nroLinea   número de línea (para el reporte)
      */
-    private void procesarEstacion(RedTransporte red, String linea, int nro) {
+    private void procesarEstacion(RedTransporte red, String linea, int nroLinea) {
         String[] campos = linea.split(";", -1);
         if (campos.length != 6) {
-            rechazar(nro, "una estación necesita 6 campos y tiene " + campos.length);
+            guardaRechazadas(nroLinea, "una estación necesita 6 campos y tiene " + campos.length);
             return;
         }
         if (campos[1].trim().isEmpty() || campos[2].trim().isEmpty()) {
-            rechazar(nro, "el id y el nombre no pueden estar vacíos");
+            guardaRechazadas(nroLinea, "el id y el nombre no pueden estar vacíos");
             return;
         }
         int capacidad;
         try {
             capacidad = Integer.parseInt(campos[5].trim());
         } catch (NumberFormatException ex) {
-            rechazar(nro, "la capacidad '" + campos[5] + "' no es un número entero");
+            guardaRechazadas(nroLinea, "la capacidad '" + campos[5] + "' no es un número entero");
             return;
         }
         if (capacidad < 0) {
-            rechazar(nro, "la capacidad no puede ser negativa");
+            guardaRechazadas(nroLinea, "la capacidad no puede ser negativa");
             return;
         }
         if (!red.agregarEstacion(new Estacion(campos[1], campos[2], campos[3], campos[4], capacidad))) {
-            rechazar(nro, "el id '" + campos[1].trim() + "' está repetido");
+            guardaRechazadas(nroLinea, "el id '" + campos[1].trim() + "' está repetido");
         }
     }
 
@@ -176,46 +179,46 @@ public class GestorArchivo {
      * @param linea línea del CSV
      * @param nro   número de línea (para el reporte)
      */
-    private void procesarConexion(RedTransporte red, String linea, int nro) {
+    private void procesarConexion(RedTransporte red, String linea, int nroLinea) {
         String[] campos = linea.split(";", -1);
         if (campos.length != 4) {
-            rechazar(nro, "una conexión necesita 4 campos y tiene " + campos.length);
+            guardaRechazadas(nroLinea, "una conexión necesita 4 campos y tiene " + campos.length);
             return;
         }
         double tiempo;
         try {
             tiempo = Double.parseDouble(campos[3].trim().replace(',', '.'));
         } catch (NumberFormatException ex) {
-            rechazar(nro, "el tiempo '" + campos[3] + "' no es un número");
+            guardaRechazadas(nroLinea, "el tiempo '" + campos[3] + "' no es un número");
             return;
         }
         if (tiempo <= 0) {
-            rechazar(nro, "el tiempo debe ser mayor que cero");
+            guardaRechazadas(nroLinea, "el tiempo debe ser mayor que cero");
             return;
         }
-        String a = campos[1].trim();
-        String b = campos[2].trim();
-        if (red.obtenerEstacion(a) == null || red.obtenerEstacion(b) == null) {
-            rechazar(nro, "la conexión usa una estación que no existe (" + a + ", " + b + ")");
+        String origen = campos[1].trim();
+        String destino = campos[2].trim();
+        if (red.obtenerEstacion(origen) == null || red.obtenerEstacion(destino) == null) {
+            guardaRechazadas(nroLinea, "la conexión usa una estación que no existe (" + origen + ", " + destino + ")");
             return;
         }
-        if (a.equals(b)) {
-            rechazar(nro, "una estación no puede conectarse consigo misma");
+        if (origen.equals(destino)) {
+            guardaRechazadas(nroLinea, "una estación no puede conectarse con ella misma.");
             return;
         }
-        if (!red.agregarConexion(a, b, tiempo)) {
-            rechazar(nro, "la conexión " + a + " - " + b + " está repetida");
+        if (!red.agregarConexion(origen, destino, tiempo)) {
+            guardaRechazadas(nroLinea, "la conexión " + origen + " - " + destino + " está repetida");
         }
     }
     
     /**
      * Anota una línea rechazada en el reporte.
      *
-     * @param nro    número de línea
+     * @param nroLinea    número de línea
      * @param motivo explicación del error
      */
-    private void rechazar(int nro, String motivo) {
-        lineasRechazadas++;
-        reporte += "Línea " + nro + ": " + motivo + "\n";
+    private void guardaRechazadas(int nroLinea, String motivo) {
+        cantRechazadas++;
+        archRechazadas += "Línea " + nroLinea + ": " + motivo + "\n";
     }
 }

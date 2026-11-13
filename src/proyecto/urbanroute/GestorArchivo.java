@@ -121,7 +121,7 @@ public class GestorArchivo {
      * @param ruta ruta del archivo de destino
      * @throws IOException si no se puede escribir el archivo
      */
-    public void guardar(RedTransporte red, String ruta) throws IOException {
+    public void guardarRed(RedTransporte red, String ruta) throws IOException {
         PrintWriter archivo = new PrintWriter(new FileWriter(ruta, StandardCharsets.UTF_8));
         Estacion[] estaciones = red.obtenerEstaciones();
 

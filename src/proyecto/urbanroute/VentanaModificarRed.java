@@ -69,6 +69,7 @@ public class VentanaModificarRed extends javax.swing.JDialog {
         btnCerrar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Modificar Red");
 
         btnAgregarEstacion.setText("Agregar estación");
         btnAgregarEstacion.addActionListener(this::btnAgregarEstacionActionPerformed);

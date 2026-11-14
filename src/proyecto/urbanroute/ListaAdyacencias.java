@@ -36,7 +36,7 @@ public class ListaAdyacencias {
      */
     public void preAgregarEnlace(Enlace enlaceNuevo){
         if (enlaceNuevo != null){
-            this.enlaces.preInsertar(enlaceNuevo, null);
+            this.enlaces.preInsertar(enlaceNuevo, enlaces.ultimo());
         }else{
             throw new IllegalArgumentException("No se puede agregar un enlace nulo.");
         }
@@ -50,7 +50,7 @@ public class ListaAdyacencias {
      */
     public void postAgregarEnlace(Enlace enlaceNuevo){
         if (enlaceNuevo != null){
-          this.enlaces.postInsertar(enlaceNuevo, null);  
+          this.enlaces.postInsertar(enlaceNuevo, enlaces.ultimo());  
         }else{
           throw new IllegalArgumentException("No se puede agregar un enlace nulo.");
         }
@@ -65,12 +65,13 @@ public class ListaAdyacencias {
      */
     public boolean eliminarEnlace(String idEstacion){
         if (idEstacion != null && !idEstacion.isEmpty()){
-            Nodo <Enlace> pAux = new Nodo(idEstacion);
+            Nodo <Enlace> pAux = buscarNodo(idEstacion);
+            if (pAux == null){
+                return false;
+            }
             return this.enlaces.eliminarNodo(pAux);
-
-        }else{
-            return false;
         }
+        return false;
     }
     /**
      * Copia los enlaces a un arreglo para recorrerlos con un {@code for}.
@@ -99,10 +100,13 @@ public class ListaAdyacencias {
      * @return el nodo encontrado, o {@code null} si no existe
      */
     private Nodo<Enlace> buscarNodo(String idDestino) {
-        for (Nodo<Enlace> n = enlaces.primero(); n != null; n = enlaces.proximo(n)) {
-            if (enlaces.leer(n).getDestino().getId().equals(idDestino)) {
-                return n;
+        Nodo<Enlace> pAux = enlaces.primero();
+        while (pAux != null) {
+            Enlace enlace = enlaces.leer(pAux);
+            if (enlace.getDestino().getId().equals(idDestino)) {
+                return pAux;
             }
+            pAux = enlaces.proximo(pAux);
         }
         return null;
     }
@@ -115,7 +119,11 @@ public class ListaAdyacencias {
      * @return el enlace, o {@code null} si no existe
      */
     public Enlace buscar(String idDestino) {
-        Nodo<Enlace> n = buscarNodo(idDestino);
-        return n == null ? null : enlaces.leer(n);
+        Nodo<Enlace> nodo = buscarNodo(idDestino);
+        if (nodo == null){
+            return null;
+        }else{
+            return enlaces.leer(nodo);
+        }
     }
 }

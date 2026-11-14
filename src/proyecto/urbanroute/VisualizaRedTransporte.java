@@ -93,7 +93,7 @@ public class VisualizaRedTransporte extends JPanel {
                 String idB = conexiones[j].getDestino().getId();
                 if (idA.compareTo(idB) < 0) {
                     Edge arista = grafo.addEdge(nombreArista(idA, idB), idA, idB);
-                    arista.setAttribute("ui.label", estiquetaTiempo(conexiones[j].getTiempo()));
+                    arista.setAttribute("ui.label", etiquetaTiempo(conexiones[j].getTiempo()));
                 }
             }
         }
@@ -243,7 +243,7 @@ public class VisualizaRedTransporte extends JPanel {
      * @param tiempo tiempo en minutos
      * @return texto para la etiqueta de la arista
      */
-    private String estiquetaTiempo(double tiempo) {
+    private String etiquetaTiempo(double tiempo) {
         if (tiempo == (int) tiempo) {
             return String.valueOf((int) tiempo);
         }

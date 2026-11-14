@@ -24,7 +24,7 @@ public class Enlace {
      * 
      * @param destino Estacion a la que se llega
      * @param tiempo el tiempo que se tarda en llegar
-     * @throw Si el destino es null o el tiempo es negativo
+     * @throws IllegalArgumentException Si el destino es null o el tiempo es negativo
      */
     public Enlace (Estacion destino, double tiempo){
         if (destino != null && tiempo > 0){    
@@ -55,9 +55,10 @@ public class Enlace {
      * Para cambiar el tiempo de viaje entre una estacion y otra
      * 
      * @param tiempoNuevo El timepo nuevo que se asignara.
+     * @throws IllegalArgumentException si el tiempo es negativo
      */
     public void setTiempo(double tiempoNuevo){
-        if (tiempo > 0){
+        if (tiempoNuevo > 0){
             this.tiempo = tiempoNuevo;            
         }else{
             throw new IllegalArgumentException("El tiempo debe ser positivo.");

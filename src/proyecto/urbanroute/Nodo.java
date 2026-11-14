@@ -49,6 +49,11 @@ public class Nodo <T>{
         return pNext;
     }
     
+    /**
+     * Cambia el pNext (a lo que apunta) el Nodo.
+     * 
+     * @param siguiente nodo nuevo al que apuntara este nodo
+     */
     public void setSiguiente(Nodo<T> siguiente) {
         this.pNext = siguiente;
     }

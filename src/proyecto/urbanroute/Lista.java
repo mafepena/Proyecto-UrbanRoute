@@ -83,15 +83,15 @@ public class Lista <T>{
      * Si la lista está vacía, el dato queda como primer nodo y {@code pValor} se ignora.
      * 
      * @param informacion dato del nodo a guardar
-     * @param p nodo despues del cual se va a insertar (debe estar en la lista)
+     * @param pNodo nodo despues del cual se va a insertar (debe estar en la lista)
      * @return el nodo nuevo que se inserto en la lista
      */
-    public Nodo<T> postInsertar(T informacion, Nodo<T> p){
-        Nodo<T> pNuevo = new Nodo(informacion);
+    public Nodo<T> postInsertar(T informacion, Nodo<T> pNodo){
+        Nodo<T> pNuevo = new Nodo<>(informacion);
         if (!esVacio()){
-            if (p != null){
-                pNuevo.setSiguiente(p.getSiguiente());
-                p.setSiguiente(pNuevo);
+            if (pNodo != null){
+                pNuevo.setSiguiente(pNodo.getSiguiente());
+                pNodo.setSiguiente(pNuevo);
             iN ++;
             }
         }else{
@@ -108,27 +108,31 @@ public class Lista <T>{
      * Para insertar al inicio de la lista basta pasar {@code primero()}.
      * 
      * @param informacion dato del nodo a guardar
-     * @param p nodo antes del cual se va a insertar (debe estar en la lista)
+     * @param pNodo nodo antes del cual se va a insertar (debe estar en la lista)
      * @return el nodo nuevo que se inserto en la lista
      */
-    public Nodo<T> preInsertar(T informacion, Nodo<T> p){
-        Nodo<T> pNuevo = new Nodo(informacion);
+    public Nodo<T> preInsertar(T informacion, Nodo<T> pNodo){
+        Nodo<T> pNuevo = new Nodo<>(informacion);
         if (!esVacio()){
-            if (p != null){
-                if  (this.primero() != p){
+            if (pNodo != null){
+                if  (this.primero() != pNodo){
                     Nodo<T> pAux = this.primero();
-                    while (proximo(pAux) != p && proximo(pAux) != null){
+                    while (proximo(pAux) != pNodo && proximo(pAux) != null){
                         pAux = proximo(pAux);
                     }
                     if (pAux.getSiguiente() != null){
-                        pNuevo.setSiguiente(p);
+                        pNuevo.setSiguiente(pNodo);
                         pAux.setSiguiente(pNuevo);
+                    }else{
+                        throw new IllegalArgumentException("El nodo de referencia no esta en la lista");
                     }
                 }else {
-                    pNuevo.setSiguiente(p);
+                    pNuevo.setSiguiente(pNodo);
                     pFirst = pNuevo;
                 }
                 iN ++;
+            }else{
+                throw new IllegalArgumentException("El nodo de referencia no puede ser nulo");
             }
         }else {
             pFirst = pNuevo;
@@ -141,23 +145,30 @@ public class Lista <T>{
     /**
      * Elimina un nodo de la lista.
      * 
-     * @param p nodo que se quiere eliminar
+     * @param pNodo nodo que se quiere eliminar
      * @return true si lo elimino y falso si no lo elimino
      */
-    public boolean eliminarNodo(Nodo<T> p){
-        Nodo<T> pAux = primero();
-        while (pAux.getSiguiente() != p && pAux.getSiguiente() != null){
-            pAux = pAux.getSiguiente();
-        }
-        if (pAux.getSiguiente() != null){
-            pAux.setSiguiente(p.getSiguiente());
-            p.setSiguiente(null);
-            iN --;
-            return true; 
-        }else{
+    public boolean eliminarNodo(Nodo<T> pNodo){
+        if (pNodo == null || esVacio()){
             return false;
         }
-        
+        if (pNodo == pFirst){
+            pFirst = pNodo.getSiguiente();
+            return true;
+        }else{
+            Nodo<T> pAux = primero();
+            while (pAux.getSiguiente() != pNodo && pAux.getSiguiente() != null){
+                pAux = pAux.getSiguiente();
+            }
+            if (pAux.getSiguiente() != null){
+                pAux.setSiguiente(pNodo.getSiguiente());
+                pNodo.setSiguiente(null);
+                iN --;
+                return true; 
+            }else{
+                return false;
+            }
+        }
     }
     /**
      * Lee el dato de un nodo.

@@ -34,7 +34,7 @@ public class Estacion {
  * @param linea la linea a la cual pertenece.
  * @param capacidad la capacidad de personas que pueden estar ahi.
  */
-    public Estacion(String id, String nombre, String zona, String linea, int capacidad) {
+    public Estacion(String id, String nombre, String linea, String zona, int capacidad) {
         /**
          * Cada condicional evita que el programa de errores, evalua y revisa que sea valido la informacion dada.
          */
@@ -63,6 +63,7 @@ public class Estacion {
         this.capacidad = capacidad;
         this.id = id.trim();
         this.indice = -1;
+        this.conexiones = new ListaAdyacencias();
     }
 /**
  * Obtiene la identificacion de la estacion

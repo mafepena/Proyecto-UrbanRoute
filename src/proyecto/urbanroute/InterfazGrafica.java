@@ -69,6 +69,7 @@ public class InterfazGrafica extends javax.swing.JFrame {
         itemSalir = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
+        setTitle("UrbanRoute-Red de Transporte");
         addWindowListener(new java.awt.event.WindowAdapter() {
             public void windowClosing(java.awt.event.WindowEvent evt) {
                 formWindowClosing(evt);
@@ -190,16 +191,16 @@ public class InterfazGrafica extends javax.swing.JFrame {
         itemAbrir.addActionListener(this::itemAbrirActionPerformed);
         menuArchivo.add(itemAbrir);
 
-        itemGuardar.setText("jMenuItem2");
+        itemGuardar.setText("Guardar");
         itemGuardar.addActionListener(this::itemGuardarActionPerformed);
         menuArchivo.add(itemGuardar);
 
-        itemGuardarComo.setText("jMenuItem3");
+        itemGuardarComo.setText("Guardar Como...");
         itemGuardarComo.addActionListener(this::itemGuardarComoActionPerformed);
         menuArchivo.add(itemGuardarComo);
         menuArchivo.add(jSeparator1);
 
-        itemSalir.setText("jMenuItem4");
+        itemSalir.setText("Salir");
         itemSalir.addActionListener(this::itemSalirActionPerformed);
         menuArchivo.add(itemSalir);
 
@@ -244,7 +245,7 @@ public class InterfazGrafica extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbDestinoActionPerformed
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
-        // TODO add your handling code here:
+
         salir();
     }//GEN-LAST:event_formWindowClosing
 

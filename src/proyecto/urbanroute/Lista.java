@@ -146,7 +146,7 @@ public class Lista <T>{
      * Elimina un nodo de la lista.
      * 
      * @param pNodo nodo que se quiere eliminar
-     * @return true si lo elimino y falso si no lo elimino
+     * @return true si lo eliminó y falso si no lo eliminó
      */
     public boolean eliminarNodo(Nodo<T> pNodo){
         if (pNodo == null || esVacio()){

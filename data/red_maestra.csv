@@ -1,0 +1,34 @@
+ID_Estacion,Nombre,Linea,Zona,Capacidad_Pasajeros_Hora
+S01,Plaza Central,Linea 1,Centro,1200
+S02,Mercado,Linea 1,Centro,800
+S03,Universidad,Linea 1,Norte,1000
+S04,Parque Norte,Linea 1,Norte,600
+S05,Terminal,Linea 2,Centro,1500
+S06,Hospital,Linea 2,Este,700
+S07,Estadio,Linea 2,Este,2000
+S08,Aeropuerto,Linea 3,Sur,900
+S09,Zona Industrial,Linea 3,Sur,500
+S10,Puerto,Linea 3,Sur,650
+S11,Biblioteca,Linea 2,Oeste,400
+S12,Colina Alta,Linea 4,Oeste,300
+S13,Mirador,Linea 4,Oeste,250
+S14,Barrio Aislado,Linea 5,Oeste,200
+S15,Isla Verde,Linea 5,Oeste,180
+
+Estacion_Origen,Estacion_Destino,Tiempo_Minutos
+S01,S02,4
+S01,S05,6
+S02,S03,7
+S03,S04,5
+S02,S05,3
+S05,S06,8
+S06,S07,4
+S05,S07,13
+S01,S11,5
+S11,S03,9
+S05,S08,15
+S08,S09,6
+S09,S10,5
+S08,S10,14
+S12,S13,3
+S14,S15,2

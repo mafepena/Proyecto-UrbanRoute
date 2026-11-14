@@ -1,0 +1,48 @@
+ID_Estacion,Nombre,Linea,Zona,Capacidad_Pasajeros_Hora
+Propatria,Propatria,Linea 1,Oeste,1800
+Pérez_Bonalde,Pérez Bonalde,Linea 1,Oeste,1500
+Plaza_Sucre,Plaza Sucre,Linea 1,Oeste,1400
+Gato_Negro,Gato Negro,Linea 1,Centro,1300
+Agua_Salud,Agua Salud,Linea 1,Centro,1200
+Caño_Amarillo,Caño Amarillo,Linea 1,Centro,1400
+Capitolio,Capitolio,Linea 1,Centro,2200
+La_Hoyada,La Hoyada,Linea 1,Centro,2000
+Parque_Carabobo,Parque Carabobo,Linea 1,Centro,1900
+Bellas_Artes,Bellas Artes,Linea 1,Centro,1700
+Colegio_de_Ingenieros,Colegio de Ingenieros,Linea 1,Centro,1600
+Plaza_Venezuela,Plaza Venezuela,Linea 1,Este,2600
+Sabana_Grande,Sabana Grande,Linea 1,Este,2100
+Chacaito,Chacaito,Linea 1,Este,2400
+Chacao,Chacao,Linea 1,Este,1500
+Altamira,Altamira,Linea 1,Este,1700
+Los_Dos_Caminos,Los Dos Caminos,Linea 1,Este,1300
+Los_Cortijos,Los Cortijos,Linea 1,Este,1100
+La_California,La California,Linea 1,Este,1000
+Petare,Petare,Linea 1,Este,1900
+Palo_Verde,Palo Verde,Linea 1,Este,1600
+Ciudad_Universitaria,Ciudad Universitaria,Linea 3,Sur,1400
+Ruiz_Pineda,Ruiz Pineda,Linea 3,Sur,1000
+
+Estacion_Origen,Estacion_Destino,Tiempo_Traslado_Min
+Propatria,Pérez_Bonalde,3
+Pérez_Bonalde,Plaza_Sucre,3
+Plaza_Sucre,Gato_Negro,2
+Gato_Negro,Agua_Salud,2
+Agua_Salud,Caño_Amarillo,3
+Caño_Amarillo,Capitolio,2
+Capitolio,La_Hoyada,2
+La_Hoyada,Parque_Carabobo,2
+Parque_Carabobo,Bellas_Artes,2
+Bellas_Artes,Colegio_de_Ingenieros,2
+Colegio_de_Ingenieros,Plaza_Venezuela,2
+Plaza_Venezuela,Sabana_Grande,2
+Sabana_Grande,Chacaito,2
+Chacaito,Chacao,2
+Chacao,Altamira,2
+Altamira,Los_Dos_Caminos,3
+Los_Dos_Caminos,Los_Cortijos,3
+Los_Cortijos,La_California,2
+La_California,Petare,3
+Petare,Palo_Verde,3
+Plaza_Venezuela,Ciudad_Universitaria,4
+Ciudad_Universitaria,Ruiz_Pineda,5

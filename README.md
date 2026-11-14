@@ -10,8 +10,11 @@ Proyecto de la materia *Estructuras de Datos* (4.º trimestre) - Universidad Met
 
 | Nombre | Usuario de GitHub |
 |---|---|
-| [Cesar Maldonado] | [@mcesar333] |
-| [Maria Pena] | [@mafepena] |
+| Cesar Maldonado | @mcesar333 |
+| Maria Pena | @mafepena |
+
+## Enlace de GitHub
+https://github.com/mafepena/Proyecto-UrbanRoute
 
 ## Objetivo
 
@@ -44,9 +47,43 @@ Representar las estaciones y conexiones de una red de transporte y dar respuesta
 
 ## Cómo ejecutarlo
 
+1. Abrir NetBeans y elegir **File → Open Project**, seleccionar la carpeta
+   `Proyecto-UrbanRoute`.
+2. Verificar que en **Libraries** aparezcan `gs-core-2.0.jar` y
+   `gs-ui-swing-2.0.jar` (están en la carpeta `lib/`).
+3. Ejecutar con **Run Project**. La clase principal es
+   `proyecto.urbanroute.UrbanRoute`.
+4. Al iniciar se carga automáticamente `data/red_maestra.csv`. Para usar otra
+   red: menú **Archivo → Abrir** y elegir un archivo `.csv`.
+
+Uso básico:
+
+| Botón | Qué hace |
+|---|---|
+| Mostrar SubRedes | Lista las subredes y las muestra de colores distintos |
+| Calcular Ruta | Calcula la ruta más rápida entre el origen y el destino elegidos |
+| Identificar Hubs | Muestra las estaciones con más conexiones |
+| Modificar Red | Abre la ventana para agregar o eliminar estaciones y conexiones |
+| Limpiar Grafo | Quita los resaltados |
+
+Menú **Archivo**: Abrir, Guardar, Guardar Como... y Salir.
+
 ## Formato del archivo CSV
+El archivo tiene dos bloques separados por una línea en blanco. Primero las
+estaciones y después las conexiones:
+
+ID_Estacion,Nombre,Linea,Zona,Capacidad_Pasajeros_Hora
+S01,Plaza Central,Linea 1,Centro,1200
+S02,Mercado,Linea 1,Centro,800
+
+Estacion_Origen,Estacion_Destino,Tiempo_Minutos
+S01,S02,4
+
+- El tiempo de cada conexión es mayor que cero y la conexión funciona en ambos sentidos.
+- Las líneas con datos inválidos se ignoran y el programa avisa cuáles fueron.
+- Archivos de ejemplo: `data/red_maestra.csv` y `data/metro_caracas.csv`.
 
 ## Documentación
 
-## Estado
-En desarrollo.
+- **Javadoc:** en NetBeans, **Run → Generate Javadoc**. Queda en `dist/javadoc/`.
+- **Diagrama de clases:** `docs/diagrama_clases.png`.

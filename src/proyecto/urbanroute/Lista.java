@@ -154,6 +154,8 @@ public class Lista <T>{
         }
         if (pNodo == pFirst){
             pFirst = pNodo.getSiguiente();
+            pNodo.setSiguiente(null);
+            iN --;
             return true;
         }else{
             Nodo<T> pAux = primero();

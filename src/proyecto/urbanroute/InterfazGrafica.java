@@ -17,9 +17,6 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  * @author Grupo 1-J
  */
 public class InterfazGrafica extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(InterfazGrafica.class.getName());
-
     /**
      * Creates new form InterfazGrafica
      */
@@ -241,7 +238,7 @@ public class InterfazGrafica extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbOrigenActionPerformed
 
     private void cmbDestinoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbDestinoActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cmbDestinoActionPerformed
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
@@ -250,22 +247,22 @@ public class InterfazGrafica extends javax.swing.JFrame {
     }//GEN-LAST:event_formWindowClosing
 
     private void itemAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAbrirActionPerformed
-        // TODO add your handling code here:
+
         abrirArchivo();
     }//GEN-LAST:event_itemAbrirActionPerformed
 
     private void itemGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemGuardarActionPerformed
-        // TODO add your handling code here:
+
         guardarArchivo(false);
     }//GEN-LAST:event_itemGuardarActionPerformed
 
     private void itemGuardarComoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemGuardarComoActionPerformed
-        // TODO add your handling code here:
+
         guardarArchivo(true);
     }//GEN-LAST:event_itemGuardarComoActionPerformed
 
     private void itemSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemSalirActionPerformed
-        // TODO add your handling code here:
+
         salir();
     }//GEN-LAST:event_itemSalirActionPerformed
 

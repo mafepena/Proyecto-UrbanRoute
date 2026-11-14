@@ -5,7 +5,13 @@
 package proyecto.urbanroute;
 
 /**
+ *Grafo ponderado y no dirigido que representa la red de transporte.
+ * Guarda todas las estaciones en una {@link TablaHashEstaciones} (para encontrarlas
+ * por su id) y cada estación guarda sus conexiones en una {@link ListaAdyacencias}.
+ * Esta clase es la única que modifica a la vez el grafo y la tabla hash, para que
+ * ambos siempre estén consistentes.
  *
+ * 
  * @author Grupo 1-J
  */
 public class RedTransporte {

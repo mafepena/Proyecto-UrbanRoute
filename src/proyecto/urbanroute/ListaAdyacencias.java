@@ -6,7 +6,11 @@ package proyecto.urbanroute;
 
 /**
  *
- * @author Dell
+ * Lista de adyacencias de una estación: guarda los {@link Enlace} que salen de ella.
+ * Usa internamente una {@link Lista} de enlaces. Insertar cuesta O(1); buscar y
+ * eliminar cuestan O(k), donde k es el grado de la estación.
+ * 
+ * @author Grupo 1-J
  */
 public class ListaAdyacencias {
     /**
@@ -22,6 +26,8 @@ public class ListaAdyacencias {
     }
     
     /**
+     * El tamano de la lista
+     * 
      * @return la cantidad de enlaces que hay.
      */
     public int tamano(){
@@ -36,7 +42,7 @@ public class ListaAdyacencias {
      */
     public void preAgregarEnlace(Enlace enlaceNuevo){
         if (enlaceNuevo != null){
-            this.enlaces.preInsertar(enlaceNuevo, enlaces.ultimo());
+            this.enlaces.preInsertar(enlaceNuevo, enlaces.primero());
         }else{
             throw new IllegalArgumentException("No se puede agregar un enlace nulo.");
         }

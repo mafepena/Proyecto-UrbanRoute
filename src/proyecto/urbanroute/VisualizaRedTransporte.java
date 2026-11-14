@@ -204,6 +204,7 @@ public class VisualizaRedTransporte extends JPanel {
 
     /**
      * Devuelve las clases de estilo de un nodo.
+     * 
      * @param nodo nodo a consultar
      * @return texto con las clases o {@code ""} si no tiene
      */
@@ -217,6 +218,7 @@ public class VisualizaRedTransporte extends JPanel {
 
     /**
      * Indica si un nodo está marcado como hub.
+     * 
      * @param nodo nodo a consultar
      * @return {@code true} si su clase incluye hub
      */
@@ -227,6 +229,7 @@ public class VisualizaRedTransporte extends JPanel {
     /**
      * Arma el identificador de una arista. Siempre va primero el id menor, así A-B y
      * B-A dan el mismo nombre.
+     * 
      * @param idA id de una estación
      * @param idB id de la otra estación
      * @return identificador de la arista
@@ -240,6 +243,7 @@ public class VisualizaRedTransporte extends JPanel {
 
     /**
      * Convierte un tiempo a texto sin ".0" cuando es entero (4.0 se muestra como 4).
+     * 
      * @param tiempo tiempo en minutos
      * @return texto para la etiqueta de la arista
      */

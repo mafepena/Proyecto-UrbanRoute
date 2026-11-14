@@ -4,8 +4,12 @@
  */
 package proyecto.urbanroute;
 
-/**
+/** 
+ * Identifica las estaciones neurálgicas (hubs) de la red mediante la
+ * centralidad de grado: una estación es más importante mientras más
+ * conexiones tenga.
  *
+ * 
  * @author Grupo 1-J
  */
 public class IdentificadorHubs {

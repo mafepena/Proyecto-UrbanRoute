@@ -243,7 +243,7 @@ public class InterfazGrafica extends javax.swing.JFrame {
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
 
-        salir();
+        salir(); //salir de la ventana y cerrar.
     }//GEN-LAST:event_formWindowClosing
 
     private void itemAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_itemAbrirActionPerformed

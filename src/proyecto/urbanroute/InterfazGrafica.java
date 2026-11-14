@@ -187,7 +187,7 @@ public class InterfazGrafica extends javax.swing.JFrame {
 
         menuArchivo.setText("Archivo");
 
-        itemAbrir.setText("jMenuItem1");
+        itemAbrir.setText("Abrir");
         itemAbrir.addActionListener(this::itemAbrirActionPerformed);
         menuArchivo.add(itemAbrir);
 
@@ -282,10 +282,21 @@ public class InterfazGrafica extends javax.swing.JFrame {
         }
         RutaMinima ruta = gestor.calcularRuta(idOrigen, idDestino);
         vista.resaltarRuta(ruta);
+        
         if (ruta == null) {
             areaResultados.setText("No existe ruta entre esas estaciones: están en subredes distintas.");
         } else {
-            areaResultados.setText("Ruta más rápida:\n" + ruta + "\n\nTramos: " + ruta.cantidadTramos());
+            Estacion[] paradas = ruta.getEstaciones();
+            String texto = "Ruta más rápida:\n";
+            for (int i = 0; i < paradas.length; i++) {
+                texto = texto + paradas[i].getNombre();
+                if (i < paradas.length - 1) {
+                    texto = texto + " -> ";
+                }
+            }
+            texto = texto + "\nTiempo total: " + ruta.getTiempoTotal() + " min";
+            texto = texto + "\n\nTramos: " + ruta.cantidadTramos();
+            areaResultados.setText(texto);
         }
     }//GEN-LAST:event_btnRutaActionPerformed
 

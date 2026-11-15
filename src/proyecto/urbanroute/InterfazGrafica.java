@@ -389,9 +389,17 @@ public class InterfazGrafica extends javax.swing.JFrame {
             return;
         }
         JFileChooser selector = nuevoSelector();
+        selector.setMultiSelectionEnabled(true);
         if (selector.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             try {
-                gestor.cargarArchivo(selector.getSelectedFile().getAbsolutePath());
+                File[] elegidos = selector.getSelectedFiles();
+                String[] rutas = new String[elegidos.length];
+                int i = 0;
+                while (i < elegidos.length) {
+                    rutas[i] = elegidos[i].getAbsolutePath();
+                    i++;
+                }
+                gestor.cargarArchivos(rutas);
                 areaResultados.setText("");
                 refrescar();
                 avisarErroresDeCarga();

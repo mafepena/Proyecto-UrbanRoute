@@ -40,10 +40,17 @@ public class GestorArchivo {
      * @return la red construida con las líneas válidas
      * @throws IOException si el archivo no existe o no se puede leer
      */
+    
     public RedTransporte cargarArchivo(String ruta) throws IOException {
+        String[] rutas = new String[1];
+        rutas[0] = ruta;
+        return cargarArchivos(rutas);
+    }    
+    
+    public RedTransporte cargarArchivos(String[] ruta) throws IOException {
         archRechazadas = "";
         cantRechazadas = 0;
-        String[] lineas = leerLineas(ruta);
+        String[] lineas = juntarArchivos(ruta);
         RedTransporte red = new RedTransporte();
         int modo = 0;
         boolean hayEstaciones = false;
@@ -78,6 +85,37 @@ public class GestorArchivo {
         return red;
     }
 
+    /**
+     * Une las líneas de varios archivos en un solo arreglo, con una línea en blanco entre uno y otro.
+     * @param rutas rutas de los archivos
+     * @return todas las líneas
+     * @throws IOException si algún archivo no se puede leer
+     */
+    private String[] juntarArchivos(String[] rutas) throws IOException {
+        String[][] rutasArchivo = new String[rutas.length][];
+        int cant = 0;
+        int j = 0;
+        while (j < rutas.length) {
+            rutasArchivo[j] = leerLineas(rutas[j]);
+            cant = cant + rutasArchivo[j].length + 1; // +1 por la línea en blanco entre archivos
+            j++;
+        }
+        String[] totalRutas = new String[cant];
+        int posi = 0;
+        j = 0;
+        while (j < rutas.length) {
+            int i = 0;
+            while (i < rutasArchivo[j].length) {
+                totalRutas[posi] = rutasArchivo[j][i];
+                posi++;
+                i++;
+            }
+            totalRutas[posi] = "";
+            posi++;
+            j++;
+        }
+        return totalRutas;
+    }    
 
     /**
      * Separa una línea por punto y coma si lo tiene; si no, por coma.

@@ -42,6 +42,22 @@ public class GestorRedTransporte {
         rutaArchivo = ruta;
         cambiosSinGuardar = false;
     }
+    
+    /**
+     * Carga la red desde uno o varios archivos CSV (por ejemplo, el diccionario de
+     * estaciones y el grafo de conexiones por separado).
+     * @param rutas rutas de los archivos
+     * @throws IOException si no se puede leer algún archivo
+     */
+    public void cargarArchivos(String[] rutas) throws IOException {
+        red = gestorArchivo.cargarArchivos(rutas);
+        if (rutas.length == 1) {
+            rutaArchivo = rutas[0];
+        } else {
+            rutaArchivo = null;
+        }
+        cambiosSinGuardar = false;
+    }    
 
     /**
      * Guarda la red actual en un archivo CSV.

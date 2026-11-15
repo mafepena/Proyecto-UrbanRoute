@@ -346,7 +346,7 @@ public class VentanaModificarRed extends javax.swing.JDialog {
         try {
             capacidad = Integer.parseInt(txtCapacidad.getText().trim());
         } catch (NumberFormatException ex) {
-            aviso("La capacidad debe ser un número entero.");
+            aviso("La capacidad debe ser un número entero entre 0 y 2147483647.");
             return;
         }
         if (capacidad < 0) {

@@ -120,21 +120,34 @@ public class VisualizaRedTransporte extends JPanel {
      * @param ruta ruta a resaltar {@code null} para quitarla
      */
     public void resaltarRuta(RutaMinima ruta) {
-        quitaColorRuta();
-        if (ruta == null) {
-            return;
+        // Se arma la lista con los nombres de las aristas de la ruta
+        int tramos = 0;
+        Estacion[] estacion = null;
+        if (ruta != null) {
+            estacion = ruta.getEstaciones();
+            tramos = estacion.length - 1;
         }
-        Estacion[] estacion = ruta.getEstaciones();
-        for (int i = 0; i + 1 < estacion.length; i++) {
-            String idA = estacion[i].getId();
-            String idB = estacion[i + 1].getId();
-            Edge arista = grafo.getEdge(nombreArista(idA, idB));
-            if (arista != null) {
+        String[] enRuta = new String[Math.max(tramos, 0)];
+        for (int i = 0; i < enRuta.length; i++) {
+            enRuta[i] = nombreArista(estacion[i].getId(), estacion[i + 1].getId());
+        }
+        for (int i = 0; i < grafo.getEdgeCount(); i++) {
+            Edge arista = grafo.getEdge(i);
+            boolean esDeLaRuta = false;
+            int j = 0;
+            while (j < enRuta.length && !esDeLaRuta) {
+                if (enRuta[j].equals(arista.getId())) {
+                    esDeLaRuta = true;
+                }
+                j++;
+            }
+            if (esDeLaRuta) {
                 arista.setAttribute("ui.class", "ruta");
+            } else {
+                arista.removeAttribute("ui.class");
             }
         }
     }
-
     /**
      * Muestra los hubs en color.
      * @param hubs estaciones neurálgicas {@code null} para quitarlas
